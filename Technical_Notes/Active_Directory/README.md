@@ -13,7 +13,7 @@ Active Directory ortamlarında yürütülen iç ağ sızma testleri için düzen
 | [Kerberos](./Kerberos/) | Kerberos kimlik doğrulama, Roasting, Delegation, PtH, OtH, PtT, PtC | 9 |
 | [Dumping](./Dumping/) | Kimlik bilgisi dökümü (DCSync, NTDS.dit, LSASS, SAM/SYSTEM/SECURITY) | 6 |
 | [ACL](./ACL/) | ACL/ACE yetki istismarı, Shadow Credentials ve GPO saldırıları | 10 |
-| [AD-CS](./AD-CS/) | Active Directory Sertifika Servisleri (AD CS) ve ESC1–ESC8 istismarı | 9 |
+| [AD-CS](./AD-CS/) | Active Directory Sertifika Servisleri (AD CS) ve ESC1–ESC16 rehberleri | 18 |
 | [Trust-CVE](./Trust-CVE/) | Domain/Forest Trust saldırıları, noPAC ve kritik CVE'ler | 2 |
 | [Tools](./Tools/) | AD sızma testi araçları (BloodHound, NetExec, Impacket, Mimikatz, Rubeus, PowerView vb.) | 11 |
 
@@ -75,8 +75,17 @@ Active Directory ortamlarında yürütülen iç ağ sızma testleri için düzen
 - [ESC3.md](./AD-CS/ESC3.md) — ESC3 (Certificate Request Agent istismarı)
 - [ESC4.md](./AD-CS/ESC4.md) — ESC4 (Zafiyetli sertifika şablonu ACL'i)
 - [ESC5.md](./AD-CS/ESC5.md) — ESC5 (PKI nesnelerinde hatalı erişim kontrolü)
-- [ESC6.md](./AD-CS/ESC6.md) — ESC6 (EDITF_ATTRIBUTESUBJECTALTNAME2 bayrağı)
+- [ESC6.md](./AD-CS/ESC6.md) — ESC6 (`EDITF_ATTRIBUTESUBJECTALTNAME2` bayrağı)
+- [ESC7.md](./AD-CS/ESC7.md) — ESC7 (Zafiyetli CA erişim kontrolleri — `ManageCA` / `ManageCertificates`)
 - [ESC8.md](./AD-CS/ESC8.md) — ESC8 (HTTP Sertifika Kayıt noktasına NTLM Relay)
+- [ESC9.md](./AD-CS/ESC9.md) — ESC9 (Güvenlik uzantısı eksikliği — `CT_FLAG_NO_SECURITY_EXTENSION`)
+- [ESC10.md](./AD-CS/ESC10.md) — ESC10 (Zayıf sertifika eşleme — `StrongCertificateBindingEnforcement` / `CertificateMappingMethods`)
+- [ESC11.md](./AD-CS/ESC11.md) — ESC11 (Şifrelenmemiş ICPR / RPC kayıt arayüzü — `IF_ENFORCEENCRYPTICERTREQUEST`)
+- [ESC12.md](./AD-CS/ESC12.md) — ESC12 (YubiHSM2 kullanan AD CS CA erişim ve özel anahtar riski)
+- [ESC13.md](./AD-CS/ESC13.md) — ESC13 (Gruba bağlı sertifika yayınlama ilkesi — `msDS-OIDToGroupLink`)
+- [ESC14.md](./AD-CS/ESC14.md) — ESC14 (Zayıf açık sertifika eşleme — `altSecurityIdentities`)
+- [ESC15.md](./AD-CS/ESC15.md) — ESC15 (EKUwu / CVE-2024-49019 — Şema v1 şablonlarında Application Policy enjeksiyonu)
+- [ESC16.md](./AD-CS/ESC16.md) — ESC16 (CA genelinde güvenlik uzantısının devre dışı bırakılması — `DisableExtensionList`)
 
 ### Domain Trust ve CVE'ler (`Trust-CVE`)
 - [Trust-Attacks.md](./Trust-CVE/Trust-Attacks.md) — Domain ve Forest Trust keşfi ile saldırıları
