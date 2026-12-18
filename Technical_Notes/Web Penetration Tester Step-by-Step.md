@@ -1,4 +1,4 @@
-# Reconaissance
+# Reconnaissance
 
 ## Whois Domain/IP
 ```powershell
@@ -24,6 +24,41 @@ dig SOA +short target.com --> 2026090301
 dig @ns1.target.com IXFR=2026090300 target.com
 
 dnsrecon -d target.com
+```
+
+## DNS Enumeration
+```powershell
+# Standart DNS qeydlərinin yoxlanması (A, AAAA, MX, TXT, CNAME, NS, SOA)
+dig target.com ANY +noall +answer
+dig target.com MX +short
+dig target.com TXT +short       # SPF, DMARC, 3-cü tərəf domain doğrulama qeydləri
+dig -x 10.10.10.10 +short       # Reverse DNS (PTR)
+```
+
+## Subdomain Discovery
+```powershell
+# Pasif mənbələr: Certificate Transparency (crt.sh), subfinder, amass, assetfinder
+subfinder -d target.com -silent
+assetfinder --subs-only target.com
+amass enum -passive -d target.com
+
+# Aktiv DNS yoxlaması və canlı hostların filtrlənməsi
+dnsx -l subdomains.txt -a -cname -resp
+```
+
+## Archive & Passive URL Discovery
+```powershell
+# Köhnə və indekslənmiş URL-lərin toplanması
+waybackurls target.com > wayback.txt
+gau target.com > gau.txt
+waymore -i target.com -mode U
+```
+
+## Cloud & Storage Asset Discovery
+```powershell
+# Bulud yaddaş resurslarının (S3, Azure Blob, GCP Storage) konfiqurasiya yoxlaması
+# Alətlər: cloud_enum, s3scanner
+cloud_enum -k target
 ```
 
 ## Whois History
@@ -100,3 +135,64 @@ Pastebin, Ghostbin, Hastebin — sızmış data axtarışı
 
 ```
 
+# Enumeration
+
+## WAF Detection
+```powershell
+# WAF və CDN təyini
+wafw00f https://target.com
+wafw00f -a https://target.com
+```
+
+## Port & Service Scan
+```powershell
+# Açıq portların və web servislərinin (80, 443, 8080, 8443, 3000, 8000, 9000) yoxlanması
+naabu -host target.com -top-ports 1000
+nmap -sV -sC -p 80,443,8080,8443,8000,3000 target.com
+```
+
+## Virtual Host (VHost) Discovery
+```powershell
+# Eyni IP üzərindəki virtual hostların Host başlığı ilə yoxlanması
+ffuf -u http://target.com -H "Host: FUZZ.target.com" -w wordlist.txt -fs <size>
+```
+
+## Directory, File & Extension Fuzzing
+```powershell
+# Qovluq, fayl və uzantı (.php, .bak, .old, .zip, .json) kəşfi
+ffuf -u https://target.com/FUZZ -w wordlist.txt -e .php,.bak,.old,.zip,.json -mc 200,301,302,403
+feroxbuster -u https://target.com -w wordlist.txt -x php,bak,old,json
+```
+
+
+## Crawling & Spidering
+```powershell
+# Tətbiq daxilindəki bütün URL və endpoint-lərin xəritələnməsi (unauthenticated + authenticated)
+katana -u https://target.com -jc -d 3
+gospider -s https://target.com -c 10 -d 3
+# Burp Suite Proxy / Spider ilə oturum açılmış (authenticated) səhifələrin yığılması
+```
+
+## Parameter Discovery
+```powershell
+# GET / POST / JSON sorğularında görünməyən parametrlərin müəyyənləşdirilməsi
+arjun -u https://target.com/endpoint
+paramspider -d target.com
+x8 -u "https://target.com/endpoint" -w params.txt
+```
+
+## Authentication, Session & Role Mapping
+- **Auth axınları:** Login, Register, Password Reset, MFA, OAuth/SSO axınlarının xəritələnməsi
+- **Hesab yoxlaması:** Login / Reset / Register cavab mesajları və cavab müddəti fərqlərinin analizi
+- **Session strukturu:** Cookie bayraqları (`HttpOnly`, `Secure`, `SameSite`), JWT header/payload/expiration yoxlaması, logout sonrası token etibarlılığı
+- **Rol və icazə matrisi:** Guest, User, Admin və digər rollar üzrə əlçatan endpoint-lərin müqayisəsi
+
+## Client-Side & Secret Analysis
+```powershell
+# JS fayllarından endpoint, konfiqurasiya və hardcode olunmuş açarların yoxlanması
+# Alətlər: SecretFinder, mantra, trufflehog
+trufflehog filesystem ./js_files/
+```
+- **SPA Route-ları:** React / Vue / Angular router konfiqurasiyalarından gizli səhifə yolları
+- **Client-side yaddaş:** `localStorage`, `sessionStorage`, `IndexedDB` və `window` obyektində saxlanan məlumatlar
+- **WebSocket:** `ws://` və `wss://` endpoint-lərinin müəyyənləşdirilməsi
