@@ -21,16 +21,11 @@ Referans: [DNS Saldırıları ve Keşif](./Services/Services-Attacks/DNS-Attack.
 
 ---
 
-## Subdomain Discovery
-```powershell
-# Pasif mənbələr: Certificate Transparency (crt.sh), subfinder, amass, assetfinder
-subfinder -d target.com -silent
-assetfinder --subs-only target.com
-amass enum -passive -d target.com
+## Subdomain/VHOST Keşfi
 
-# Aktiv DNS yoxlaması və canlı hostların filtrlənməsi
-dnsx -l subdomains.txt -a -cname -resp
-```
+Referans: [Subdomain/VHOST Keşfi (Ffuf)](./Web_Application/Web-Tools/Ffuf.md)
+
+---
 
 ## Archive & Passive URL Discovery
 ```powershell
