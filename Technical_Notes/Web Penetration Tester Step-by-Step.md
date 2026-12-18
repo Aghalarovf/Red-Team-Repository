@@ -15,6 +15,11 @@ whois -h whois.cymru.com "109.176.239.69"
 curl -s https://ipinfo.io/109.176.239.69/json
 ```
 
+## Whois History
+```powershell
+https://www.bigdomaindata.com/whois-history/
+```
+
 ## DNS Keşfi
 
 Referans: [DNS Saldırıları ve Keşif](./Services/Services-Attacks/DNS-Attack.md)
@@ -40,11 +45,6 @@ waymore -i target.com -mode U
 # Bulud yaddaş resurslarının (S3, Azure Blob, GCP Storage) konfiqurasiya yoxlaması
 # Alətlər: cloud_enum, s3scanner
 cloud_enum -k target
-```
-
-## Whois History
-```powershell
-https://www.bigdomaindata.com/whois-history/
 ```
 
 ## Dorks
