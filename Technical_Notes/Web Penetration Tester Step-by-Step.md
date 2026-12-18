@@ -15,25 +15,11 @@ whois -h whois.cymru.com "109.176.239.69"
 curl -s https://ipinfo.io/109.176.239.69/json
 ```
 
-## Zone Transfer AXFR/IXFR
-```powershell
-dig NS +short target.com
-dig @ns1.target.com target.com AXFR
+## DNS Keşfi
 
-dig SOA +short target.com --> 2026090301
-dig @ns1.target.com IXFR=2026090300 target.com
+Referans: [DNS Saldırıları ve Keşif](./Services/Services-Attacks/DNS-Attack.md)
 
-dnsrecon -d target.com
-```
-
-## DNS Enumeration
-```powershell
-# Standart DNS qeydlərinin yoxlanması (A, AAAA, MX, TXT, CNAME, NS, SOA)
-dig target.com ANY +noall +answer
-dig target.com MX +short
-dig target.com TXT +short       # SPF, DMARC, 3-cü tərəf domain doğrulama qeydləri
-dig -x 10.10.10.10 +short       # Reverse DNS (PTR)
-```
+---
 
 ## Subdomain Discovery
 ```powershell
