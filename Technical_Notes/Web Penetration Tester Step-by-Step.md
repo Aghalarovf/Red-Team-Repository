@@ -21,7 +21,7 @@ Referans: [DNS Saldırıları ve Keşif](./Services/Services-Attacks/DNS-Attack.
 
 ---
 
-## Subdomain/VHOST Keşfi
+## Subdomain / VHOST Keşfi
 
 Referans: [Subdomain/VHOST Keşfi (Ffuf)](./Web_Application/Web-Tools/Ffuf.md)
 
